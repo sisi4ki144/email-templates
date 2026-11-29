@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive HTML Email Templates — Northleaf Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --accent: #b5562a; --bg: #f6f4f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+    header { padding: 40px 24px 24px; text-align: center; }
+    header small { display: inline-block; padding: 6px 12px; border-radius: 99px; background: #fdebdc; color: var(--accent); font-weight: 600; font-size: 13px; }
+    h1 { margin: 14px 0 8px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.02em; }
+    header p { margin: 0 auto; max-width: 640px; color: var(--muted); line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+    .chips span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 13px; color: #374151; }
+
+    .app { max-width: 1200px; margin: 0 auto; padding: 16px 24px 48px; display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .tpl { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 14px; padding: 16px; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .tpl b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .tpl span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .tpl.is-active { border-color: var(--accent); }
+
+    .preview { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; display: flex; flex-direction: column; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .seg { display: inline-flex; background: #f3f4f6; border-radius: 10px; padding: 4px; }
+    .seg button { border: 0; background: none; padding: 8px 14px; border-radius: 8px; font: 600 13px Inter, sans-serif; color: var(--muted); cursor: pointer; }
+    .seg button.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .actions { display: flex; gap: 8px; }
+    .btn { border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 10px; font: 600 13px Inter, sans-serif; cursor: pointer; color: var(--ink); text-decoration: none; }
+    .btn--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .stage { background: repeating-conic-gradient(#f3f4f6 0 25%, #fafafa 0 50%) 0 0 / 24px 24px; padding: 24px; display: flex; justify-content: center; min-height: 760px; }
+    .frame { width: 100%; max-width: 680px; height: 1100px; border: 0; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); transition: max-width .3s ease; }
+    .stage.is-mobile .frame { max-width: 375px; height: 812px !important; border-radius: 28px; border: 10px solid #111827; }
+    .code { display: none; margin: 0; padding: 20px; max-height: 1100px; overflow: auto; background: #0f172a; color: #e2e8f0; font: 12px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+    .preview.show-code .code { display: block; }
+    .preview.show-code .stage { display: none; }
+
+    .notes { max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .note h3 { margin: 0 0 8px; font-size: 16px; }
+    .note p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 80px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; transition: transform .3s; }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .list { flex-direction: row; overflow-x: auto; }
+      .tpl { min-width: 220px; }
+      .notes { grid-template-columns: 1fr; }
+      .stage { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <small>Email development</small>
+    <h1>Responsive HTML email templates</h1>
+    <p>Three production-ready emails for a coffee brand: welcome series, promo campaign and order confirmation. Table-based layout that works in Gmail, Outlook, Apple Mail and mobile apps.</p>
+    <div class="chips">
+      <span>Mailchimp</span><span>Brevo</span><span>Klaviyo</span><span>Shopify Email</span><span>Outlook (VML buttons)</span><span>Gmail app</span>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="list" aria-label="Templates">
+      <button class="tpl is-active" data-file="welcome.html"><b>👋 Welcome email</b><span>Welcome code, hero image, 3-step "how it works" block.</span></button>
+      <button class="tpl" data-file="promo.html"><b>🔥 Promo / sale</b><span>Countdown, 2×2 product grid with old/new prices, benefits strip.</span></button>
+      <button class="tpl" data-file="order-confirmation.html"><b>📦 Order confirmation</b><span>Transactional: progress tracker, items, totals, addresses.</span></button>
+    </nav>
+
+    <section class="preview">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Device">
+          <button data-device="desktop" class="is-active">🖥 Desktop</button>
+          <button data-device="mobile">📱 Mobile</button>
+          <button data-device="code">&lt;/&gt; HTML</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copy">Copy HTML</button>
+          <a class="btn btn--dark" id="open" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+      </div>
+      <div class="stage"><iframe class="frame" title="Email preview"></iframe></div>
+      <pre class="code"></pre>
+    </section>
+  </div>
+
+  <section class="notes">
+    <div class="note"><h3>Bulletproof in Outlook</h3><p>Fixed 600 px container in MSO conditional tables, VML rounded buttons and Office DPI settings, so the layout doesn't break in Outlook for Windows.</p></div>
+    <div class="note"><h3>Mobile-first stacking</h3><p>Columns stack into one on screens under 620 px, paddings and headings shrink, and buttons stay large enough to tap.</p></div>
+    <div class="note"><h3>Ready for your ESP</h3><p>Inline styles, a hidden preheader and merge tags like <code>{{first_name}}</code> and <code>{{unsubscribe_url}}</code>, which are easy to map to Mailchimp, Brevo or Klaviyo syntax.</p></div>
+  </section>
+
+  <div class="toast" role="status"></div>
+
+  <script>
+    const frame = document.querySelector(".frame");
+    const stage = document.querySelector(".stage");
+    const preview = document.querySelector(".preview");
+    const code = document.querySelector(".code");
+    const open = document.getElementById("open");
+    const toast = document.querySelector(".toast");
+    let current = "welcome.html";
+    let source = "";
+
+    async function load(file) {
+      current = file;
+      frame.src = "templates/" + file;
+      open.href = "templates/" + file;
+      try {
+        source = await (await fetch("templates/" + file)).text();
+        code.textContent = source;
+      } catch { source = ""; code.textContent = "Open the page via a web server to view the source."; }
+    }
+
+    document.querySelectorAll(".tpl").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tpl").forEach((x) => x.classList.toggle("is-active", x === b));
+      load(b.dataset.file);
+    }));
+
+    document.querySelectorAll("[data-device]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-device]").forEach((x) => x.classList.toggle("is-active", x === b));
+      const d = b.dataset.device;
+      stage.classList.toggle("is-mobile", d === "mobile");
+      preview.classList.toggle("show-code", d === "code");
+    }));
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source);
+        show("HTML copied — paste it into your ESP's code editor");
+      } catch { show("Copy failed — use the HTML tab instead"); }
+    });
+
+    function show(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(show.t);
+      show.t = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    // Desktop: grow the frame to the full email height (no inner scrollbar)
+    function fit() {
+      if (stage.classList.contains("is-mobile")) { frame.style.height = ""; return; }
+      try {
+        frame.style.height = "200px";   // shrink first so shorter emails aren't padded
+        frame.style.height = frame.contentDocument.documentElement.scrollHeight + "px";
+      } catch { /* file:// — keep the default height */ }
+    }
+    frame.addEventListener("load", fit);
+    document.querySelectorAll("[data-device]").forEach((b) => b.addEventListener("click", () => setTimeout(fit, 350)));
+
+    load(current);
+  </script>
+</body>
+</html>
